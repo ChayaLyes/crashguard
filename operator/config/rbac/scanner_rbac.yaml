@@ -1,0 +1,38 @@
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: crashguard-scanner
+  namespace: crashguard-system
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  name: crashguard-scanner
+rules:
+  # LECTURE SEULE sur les pods et deployments : aucun verbe d ecriture.
+  - apiGroups: [""]
+    resources: ["pods"]
+    verbs: ["get", "list"]
+  - apiGroups: ["apps"]
+    resources: ["deployments", "replicasets"]
+    verbs: ["get", "list"]
+  # Le CR : lecture de la config, ecriture du seul status.
+  - apiGroups: ["ops.neutronit.io"]
+    resources: ["crashguards"]
+    verbs: ["get", "list"]
+  - apiGroups: ["ops.neutronit.io"]
+    resources: ["crashguards/status"]
+    verbs: ["get", "update", "patch"]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata:
+  name: crashguard-scanner
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: crashguard-scanner
+subjects:
+  - kind: ServiceAccount
+    name: crashguard-scanner
+    namespace: crashguard-system

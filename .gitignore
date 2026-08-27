@@ -1,0 +1,30 @@
+# Binaires compiles
+operator/bin/
+operator/vendor/
+
+# Dependances et build du plugin
+crashguard-plugin*/node_modules/
+crashguard-plugin*/dist/
+crashguard-plugin*/.yarn/
+crashguard-plugin*/coverage/
+
+# Sauvegardes locales
+*.bak
+*.bak2
+*.bak3
+*.ok
+*-backup.yaml
+
+# macOS
+.DS_Store
+
+# Editeurs
+.vscode/
+.idea/
+
+# Secrets et kubeconfig
+kubeconfig
+*.kubeconfig
+.env
+operator/manager
+operator/bin/

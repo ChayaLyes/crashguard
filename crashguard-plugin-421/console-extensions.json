@@ -1,0 +1,21 @@
+[
+  {
+    "type": "console.page/route",
+    "properties": {
+      "exact": true,
+      "path": "/crashguard",
+      "component": { "$codeRef": "CrashGuardPage" }
+    }
+  },
+  {
+    "type": "console.navigation/href",
+    "properties": {
+      "id": "crashguard-nav-item",
+      "name": "CrashGuard",
+      "href": "/crashguard",
+      "perspective": "admin",
+      "section": "observe",
+      "insertAfter": "alerting"
+    }
+  }
+]

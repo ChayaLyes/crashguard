@@ -1,0 +1,9 @@
+apiVersion: ops.neutronit.io/v1alpha1
+kind: CrashGuard
+metadata:
+  labels:
+    app.kubernetes.io/name: operator
+    app.kubernetes.io/managed-by: kustomize
+  name: crashguard-sample
+spec:
+  # TODO(user): Add fields here
